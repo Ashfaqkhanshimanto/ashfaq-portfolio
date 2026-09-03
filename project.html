@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Project Details | Ashfaq Khan</title>
-  <link rel="stylesheet" href="style.css" />
+
+  <meta name="description" content="Project details from Ashfaq Khan's IT portfolio." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
@@ -17,101 +22,48 @@
       </button>
 
       <ul id="nav-links">
-        <li><a href="index.html#home">Home</a></li>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#projects">Projects</a></li>
-        <li><a href="index.html#certifications">Certifications</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="/#home">Home</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#certifications">Certifications</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="project-detail">
+  <main class="project-detail">
+    <a href="/#projects" class="project-btn">← Back to Projects</a>
+
     <h1 id="project-title">Project Title</h1>
 
     <p id="project-description"></p>
 
+    <section id="project-images-section" style="display: none;">
+      <h2>Project Screenshots</h2>
+      <div id="project-images" class="project-images-grid"></div>
+    </section>
+
     <h2>Project Overview</h2>
     <p id="project-overview"></p>
 
+    <h2>What I Learned</h2>
+    <ul id="project-learning" class="detail-list"></ul>
+
     <h2>Technologies Used</h2>
-    <div class="skills-list" id="project-technologies"></div>
+    <ul id="project-technologies" class="detail-list"></ul>
 
     <h2>What I Configured</h2>
-    <ul class="detail-list" id="project-configured"></ul>
-
-    <h2>Key Learning Outcomes</h2>
-    <p id="project-learning"></p>
-
-    <div id="project-images-section">
-      <h2>Project Screenshots</h2>
-      <div class="project-images-grid" id="project-images"></div>
-    </div>
-
-    <a href="index.html#projects" class="btn">Back to Projects</a>
-  </section>
+    <ul id="project-configured" class="detail-list"></ul>
+  </main>
 
   <footer>
     <p>© 2026 Ashfaq Khan. All rights reserved.</p>
   </footer>
 
-  <script src="projects.js"></script>
+  <script src="/projects.js"></script>
+
   <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    const projectId = urlParams.get("id");
-    const project = projects[projectId];
-
-    if (project) {
-      document.title = project.title + " | Ashfaq Khan";
-
-      document.getElementById("project-title").textContent = project.title;
-      document.getElementById("project-description").textContent = project.description;
-      document.getElementById("project-overview").textContent = project.overview;
-      document.getElementById("project-learning").textContent = project.learning;
-
-      const techContainer = document.getElementById("project-technologies");
-      project.technologies.forEach(function (tech) {
-        const span = document.createElement("span");
-        span.textContent = tech;
-        techContainer.appendChild(span);
-      });
-
-      const configuredList = document.getElementById("project-configured");
-      project.configured.forEach(function (item) {
-        const li = document.createElement("li");
-        li.textContent = item;
-        configuredList.appendChild(li);
-      });
-
-      const imagesSection = document.getElementById("project-images-section");
-      const imagesContainer = document.getElementById("project-images");
-
-      if (project.images && project.images.length > 0) {
-        project.images.forEach(function (image) {
-          const imageCard = document.createElement("div");
-          imageCard.className = "project-image-card";
-
-          const img = document.createElement("img");
-          img.src = image.src;
-          img.alt = image.caption;
-
-          const caption = document.createElement("p");
-          caption.textContent = image.caption;
-
-          imageCard.appendChild(img);
-          imageCard.appendChild(caption);
-          imagesContainer.appendChild(imageCard);
-        });
-      } else {
-        imagesSection.style.display = "none";
-      }
-    } else {
-      document.getElementById("project-title").textContent = "Project Not Found";
-      document.getElementById("project-description").textContent = "The project you are looking for does not exist.";
-      document.getElementById("project-images-section").style.display = "none";
-    }
-
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
@@ -127,6 +79,73 @@
           navLinks.classList.remove("active");
         });
       });
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let projectId = urlParams.get("id");
+
+    if (!projectId) {
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      projectId = pathParts[pathParts.length - 1];
+    }
+
+    const project = projects[projectId];
+
+    if (project) {
+      document.title = project.title + " | Ashfaq Khan";
+
+      document.getElementById("project-title").textContent = project.title;
+      document.getElementById("project-description").textContent = project.description;
+      document.getElementById("project-overview").textContent = project.overview;
+
+      const learningList = document.getElementById("project-learning");
+      project.learning.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        learningList.appendChild(li);
+      });
+
+      const techList = document.getElementById("project-technologies");
+      project.technologies.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        techList.appendChild(li);
+      });
+
+      const configuredList = document.getElementById("project-configured");
+      project.configured.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        configuredList.appendChild(li);
+      });
+
+      const imagesSection = document.getElementById("project-images-section");
+      const imagesGrid = document.getElementById("project-images");
+
+      if (project.images && project.images.length > 0) {
+        imagesSection.style.display = "block";
+
+        project.images.forEach(function (image) {
+          const card = document.createElement("div");
+          card.className = "project-image-card";
+
+          const img = document.createElement("img");
+          img.src = "/" + image.src;
+          img.alt = image.caption;
+
+          const caption = document.createElement("p");
+          caption.textContent = image.caption;
+
+          card.appendChild(img);
+          card.appendChild(caption);
+          imagesGrid.appendChild(card);
+        });
+      }
+
+    } else {
+      document.getElementById("project-title").textContent = "Project Not Found";
+      document.getElementById("project-description").textContent =
+        "Sorry, this project could not be found. Please go back to the projects section.";
     }
   </script>
 
