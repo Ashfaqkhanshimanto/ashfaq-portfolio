@@ -791,3 +791,20 @@ footer {
 .detail-list li {
   margin-bottom: 10px;
 }
+
+/* Featured work and evidence */
+.featured-project { border-color: var(--accent); }
+.project-card .project-kicker { color: var(--accent); font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+.project-results { padding: 0; margin: 0; }
+.project-results[hidden], .project-source[hidden] { display: none; }
+.project-table-wrap { overflow-x: auto; margin: 18px 0 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.project-results-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.project-results-table th, .project-results-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.project-results-table thead th { background: #f0e5d4; color: var(--text); }
+.project-results-table tbody tr:last-child th, .project-results-table tbody tr:last-child td { border-bottom: 0; }
+.project-limitation { color: var(--muted); font-size: 14px; }
+.project-evidence { padding: 20px 0 0; }
+.project-evidence .project-images-grid { grid-template-columns: minmax(0, 1fr); }
+.project-evidence .project-image-card img { height: auto; object-fit: contain; }
+.project-source { margin-top: 24px; }
+

@@ -41,4 +41,14 @@
     <priority>0.80</priority>
   </url>
 
+  <url>
+    <loc>https://ashfaqkhan.vercel.app/projects/it-support-recommender</loc>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://ashfaqkhan.vercel.app/projects/smart-greenhouse</loc>
+    <priority>0.80</priority>
+  </url>
+
 </urlset>

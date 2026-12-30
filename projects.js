@@ -1,4 +1,98 @@
 const projects = {
+  "it-support-recommender": {
+    "title": "IT Support Recommender with Local RAG",
+    "description": "Xamk Applied AI course project · December 2026. A local Python prototype that helps users find a troubleshooting guide and compare keyword search with retrieval-augmented generation (RAG).",
+    "overview": "The same question is searched against 18 educational IT guides using two methods. A CountVectorizer and cosine-similarity baseline ranks guides by word overlap. The semantic method uses all-minilm embeddings through Ollama to retrieve the three closest guides. Qwen2.5 1.5B selects and orders steps from one guide; the app validates the guide ID and step references and displays only the source wording. I chose the IT-support use case, developed the prototype with AI coding assistance, ran it on my Windows laptop, and verified the VPN answer against its cited guide.",
+    "learning": [
+      "Compared word-count retrieval with semantic search using the same guide library and questions.",
+      "Used existing local models instead of training a new model or using real employee tickets.",
+      "Checked model-selected guide IDs and step numbers to avoid displaying invented troubleshooting text.",
+      "Tested retrieval separately from generated answer usefulness, documented misses, and demonstrated the app on Windows.",
+      "Learned why a valid source citation is not enough: retrieval can still select the wrong guide."
+    ],
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "scikit-learn CountVectorizer and cosine similarity",
+      "Ollama",
+      "all-minilm embeddings",
+      "Qwen2.5 1.5B",
+      "JSON sample data",
+      "pytest"
+    ],
+    "configured": [
+      "18 sample guides and two matched retrieval methods",
+      "Local model setup and Streamlit interface",
+      "Source-checked extraction of troubleshooting steps",
+      "Low-similarity abstention heuristic for unrelated questions",
+      "Evaluation script, hand-written test sets, and documented limitations"
+    ],
+    "results": {
+      "heading": "Retrieval evaluation",
+      "intro": "Same guide library, two methods. Correct first means the expected guide appeared at rank 1; top 3 means it appeared anywhere in the first three.",
+      "headers": [
+        "Test set",
+        "Word counts: first / top 3",
+        "Semantic: first / top 3"
+      ],
+      "rows": [
+        [
+          "34 starter questions",
+          "32/34 · 33/34",
+          "34/34 · 34/34"
+        ],
+        [
+          "12 fresh paraphrases",
+          "8/12 · 9/12",
+          "11/12 · 12/12"
+        ]
+      ],
+      "limitation": "The fresh paraphrases are hand-written sample questions, not real helpdesk tickets or an independent benchmark. These scores measure retrieval ranking, not answer correctness. One vague remote-access question ranked a sign-in guide first instead of the expected VPN guide. No model was trained on customer data."
+    },
+    "images": [
+      {
+        "src": "it-support-recommender-live-rag.png",
+        "caption": "Recorded local prototype: VPN example, cited guide G01, and validated troubleshooting steps. Sample data; not a deployed service."
+      }
+    ]
+  },
+
+  "smart-greenhouse": {
+    "title": "Smart Greenhouse Control System",
+    "description": "Design Patterns 2026 · Xamk. A full-stack greenhouse monitoring and control coursework project.",
+    "overview": "The system models locations, zones, sensors and actuators, with a Python FastAPI backend and React dashboard. Sensor readings are stored in PostgreSQL; automation strategies evaluate moisture thresholds, and commands control simulated equipment. The dashboard can show readings, history, alerts and live WebSocket events. The repository includes API documentation, a demo scenario, migrations and pattern-seam and integration tests.",
+    "learning": [
+      "Applied design patterns such as Factory Method, Abstract Factory, Builder, Adapter, Strategy, Facade, State, Decorator, Command and Observer.",
+      "Separated domain rules, application logic, infrastructure and interfaces.",
+      "Implemented REST API and database-backed features, with device configuration and automation strategies.",
+      "Used Docker Compose and Alembic to run and migrate the database.",
+      "Worked with a React and TypeScript dashboard and WebSocket updates; documented testing and demo flows."
+    ],
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "Alembic",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Docker Compose",
+      "WebSockets"
+    ],
+    "configured": [
+      "Sensor and actuator models",
+      "Location and zone configuration",
+      "Moisture-based automation strategies",
+      "Persisted readings and alert history",
+      "Dashboard, command controls and live events",
+      "Backend tests and API-only demonstration"
+    ],
+    "sourceUrl": "https://github.com/Ashfaqkhanshimanto/DesignPatterns-2026",
+    "images": []
+  },
+
   "corporate-network": {
     title: "Corporate Private Network Lab",
     description: "Built a small company network using Windows Server, Active Directory, DNS, DHCP, and Windows client machines.",

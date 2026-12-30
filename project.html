@@ -47,6 +47,15 @@
     <h2>Project Overview</h2>
     <p id="project-overview"></p>
 
+    <section id="project-results-section" class="project-results" hidden>
+      <h2 id="project-results-heading"></h2>
+      <p id="project-results-intro"></p>
+      <div class="project-table-wrap" tabindex="0" role="region" aria-label="Retrieval results table">
+        <table class="project-results-table" id="project-results-table"></table>
+      </div>
+      <p id="project-results-limitation" class="project-limitation"></p>
+    </section>
+
     <h2>What I Learned</h2>
     <ul id="project-learning" class="detail-list"></ul>
 
@@ -55,6 +64,7 @@
 
     <h2>What I Configured</h2>
     <ul id="project-configured" class="detail-list"></ul>
+    <a id="project-source-link" class="btn secondary project-source" hidden target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
   </main>
 
   <footer>
@@ -119,11 +129,52 @@
         configuredList.appendChild(li);
       });
 
+      const resultsSection = document.getElementById("project-results-section");
+      if (project.results) {
+        const { heading, intro, headers, rows, limitation } = project.results;
+        document.getElementById("project-results-heading").textContent = heading;
+        document.getElementById("project-results-intro").textContent = intro;
+        const table = document.getElementById("project-results-table");
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        headers.forEach(function (header) {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.textContent = header;
+          headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        rows.forEach(function (row) {
+          const tr = document.createElement("tr");
+          row.forEach(function (value, index) {
+            const cell = document.createElement(index === 0 ? "th" : "td");
+            if (index === 0) cell.scope = "row";
+            cell.textContent = value;
+            tr.appendChild(cell);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        document.getElementById("project-results-limitation").textContent = limitation;
+        resultsSection.hidden = false;
+      }
+
+      if (project.sourceUrl) {
+        const source = document.getElementById("project-source-link");
+        source.href = project.sourceUrl;
+        source.hidden = false;
+      }
+
       const imagesSection = document.getElementById("project-images-section");
       const imagesGrid = document.getElementById("project-images");
 
       if (project.images && project.images.length > 0) {
         imagesSection.style.display = "block";
+        if (projectId === "it-support-recommender") {
+          imagesSection.classList.add("project-evidence");
+        }
 
         project.images.forEach(function (image) {
           const card = document.createElement("div");
@@ -136,7 +187,17 @@
           const caption = document.createElement("p");
           caption.textContent = image.caption;
 
-          card.appendChild(img);
+          if (projectId === "it-support-recommender") {
+            const fullSize = document.createElement("a");
+            fullSize.href = img.src;
+            fullSize.target = "_blank";
+            fullSize.rel = "noopener noreferrer";
+            fullSize.setAttribute("aria-label", "Open full-size screenshot");
+            fullSize.appendChild(img);
+            card.appendChild(fullSize);
+          } else {
+            card.appendChild(img);
+          }
           card.appendChild(caption);
           imagesGrid.appendChild(card);
         });
