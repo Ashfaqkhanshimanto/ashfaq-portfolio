@@ -49,6 +49,7 @@ const projects = {
       ],
       "limitation": "The fresh paraphrases are hand-written sample questions, not real helpdesk tickets or an independent benchmark. These scores measure retrieval ranking, not answer correctness. One vague remote-access question ranked a sign-in guide first instead of the expected VPN guide. No model was trained on customer data."
     },
+    "sourceUrl": "https://github.com/Ashfaqkhanshimanto/it-support-recommender",
     "images": [
       {
         "src": "it-support-recommender-live-rag.png",
